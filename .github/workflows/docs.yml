@@ -130,6 +130,11 @@ jobs:
           # The venv python, which has mkdocs-material, comes first on the path
           python3 ci/check-docs-header.py site
 
+      - name: Check that the site publishes nothing private
+        # The script is on the self-hosted runner. This log is public, so
+        # --quiet names the file and the kind of problem and never the text.
+        run: python3 "$HOME/leak-check/check-public-leaks.py" --site tanz0rz --quiet site
+
       - name: Ship the site to www.tanz0rz.com
         # The self-hosted runner holds the SSH config and key for the docs
         # host, and the docs host holds the publish script. The release
